@@ -1,44 +1,25 @@
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener("click", function (e) {
-    const targetId = this.getAttribute("href");
-
-    if (targetId === "#") return;
-
-    const target = document.querySelector(targetId);
-
-    if (target) {
-      e.preventDefault();
-
-      target.scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-  });
-});
-
-
 // Project filtering
-const filters = document.querySelectorAll(".project-filters span");
+const filters = document.querySelectorAll(".project-filters button");
 const projects = document.querySelectorAll(".project");
 
 filters.forEach(filter => {
   filter.addEventListener("click", () => {
     const category = filter.textContent.toLowerCase();
 
-    filters.forEach(item => item.classList.remove("active"));
+    filters.forEach(item => {item.classList.remove("active");item.setAttribute("aria-pressed","false");});
     filter.classList.add("active");
+    filter.setAttribute("aria-pressed","true");
 
     projects.forEach(project => {
       const projectText = project.textContent.toLowerCase();
 
       if (
-        category === "all" ||
+        category === "all" || (category === "creative" && projectText.includes("marketing")) ||
         projectText.includes(category)
       ) {
-        project.style.display = "block";
+        project.hidden = false;
       } else {
-        project.style.display = "none";
+        project.hidden = true;
       }
     });
   });
