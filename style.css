@@ -538,3 +538,6 @@ a:focus-visible,button:focus-visible {outline:3px solid #385653;outline-offset:5
 .project-image img {min-height:0;aspect-ratio:16/9;object-fit:cover;}
 @media(max-width:800px){.header{position:sticky;align-items:flex-start;flex-direction:column;gap:5px;padding:12px 15px}.nav{justify-content:flex-start;gap:0 18px;font-size:14px}.logo{font-size:14px}.hero{padding-top:15px;min-height:75vh}.hero-image{height:60vh}.education{padding:40px 15px}.about-text h2{letter-spacing:-1.5px}.hero-bottom{font-size:14px}section[id]{scroll-margin-top:140px}.experience-row{gap:18px}.contact-main a{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.contact-socials {display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;}
+.contact-socials a {min-height:44px;display:inline-flex;align-items:center;}
